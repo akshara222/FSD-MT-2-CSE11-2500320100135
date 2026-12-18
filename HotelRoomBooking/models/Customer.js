@@ -1,7 +1,7 @@
 const mongoose = require('mongoose');
 
 const customerSchema = new mongoose.Schema({
-    name: {
+    customerName: {
         type: String,
         required: true
     },
@@ -15,7 +15,13 @@ const customerSchema = new mongoose.Schema({
         required: true
     },
     address: {
-        type: String
+        type: String,
+        required: true
+    },
+    idProofType: {
+        type: String,
+        enum: ['Aadhaar', 'Passport', 'Driving Licence'],
+        required: true
     },
     createdAt: {
         type: Date,
